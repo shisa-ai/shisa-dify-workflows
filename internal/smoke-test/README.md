@@ -2,8 +2,8 @@
 
 Internal release-regression workflow for the **Shisa AI Tools** plugin.
 
-> This directory is **not user-facing**. It exists to automatically verify the
-> Tools plugin nodes on every release. Do not present it as a sample app.
+> This workflow is used to automatically verify the Tools plugin nodes before
+> each release.
 
 ## What it verifies
 

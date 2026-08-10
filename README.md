@@ -18,7 +18,7 @@ after it has been verified through a real Dify import, execution, and re-export.
 | Path | Purpose |
 |---|---|
 | `workflows/` | **User-facing** workflows that are verified and ready to import. Currently empty while the official chatbot DSL is being validated. |
-| `internal/smoke-test/` | Internal release-regression workflow used to verify the Shisa AI Tools plugin nodes. **Not user-facing; do not treat as a sample app.** |
+| `internal/` | Internal CI and release tooling, including the release-regression smoke workflow used to verify the Shisa AI Tools plugin before release. |
 | `drafts/` | Unverified DSL drafts. These must **not** be imported as installable apps until they pass a real Dify import and re-export. |
 | `docs/` | Setup and contribution documentation. |
 
