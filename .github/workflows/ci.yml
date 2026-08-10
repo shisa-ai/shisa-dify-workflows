@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+      - name: Validate all YAML documents
+        run: |
+          python -m pip install --quiet PyYAML
+          python - <<'PY'
+          import pathlib
+          import yaml
+
+          for path in pathlib.Path(".").rglob("*.yml"):
+              if ".git" in path.parts:
+                  continue
+              yaml.safe_load(path.read_text(encoding="utf-8"))
+              print(f"valid: {path}")
+          PY
+      - name: Scan for secrets
+        run: |
+          if grep -rInE '(ghp_|gho_|sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' --exclude-dir=.git .; then
+            echo "Potential secret found" >&2
+            exit 1
+          fi
+      - name: Validate smoke-test workflow structure
+        run: |
+          python - <<'PY'
+          import yaml
+
+          path = "internal/smoke-test/Shisa-AI-Tools-Release-Smoke-Test.yml"
+          doc = yaml.safe_load(open(path, encoding="utf-8"))
+          nodes = {node["id"] for node in doc["workflow"]["graph"]["nodes"]}
+          assert "start" in nodes and "end" in nodes
+          tools = [
+              node["data"]["tool_name"]
+              for node in doc["workflow"]["graph"]["nodes"]
+              if node["data"]["type"] == "tool"
+          ]
+          assert tools.count("transcribe_audio") >= 2
+          assert "translate_text" in tools
+          print("smoke-test workflow structure OK")
+          PY
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
