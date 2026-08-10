@@ -1,0 +1,59 @@
+app:
+  description: Release E2E app for the Shisa AI Model Provider (LLM, ASR, TTS).
+  icon: 🧪
+  icon_background: '#E8F5E9'
+  icon_type: emoji
+  mode: chat
+  name: Shisa Model Provider E2E
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: shisa-ai/shisa_ai:1.0.2@c9319227f9906f71dcbbc70c1204e4d0624397957797721ff6e77bf7daf2ee7e
+    version: null
+kind: app
+version: 0.1.0
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 5
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  created_by: -1
+  dataset_configs:
+    datasets:
+      datasets: []
+    retrieval_model: multiple
+  file_upload:
+    image:
+      enabled: false
+      number_limits: 3
+      transfer_methods: []
+  introduction: ''
+  model:
+    completion_params:
+      temperature: 0.7
+    mode: chat
+    name: shisa-ai/shisa-v2.1-unphi4-14b
+    provider: shisa-ai/shisa_ai/shisa_ai
+  opening_statement: ''
+  pre_prompt: '回答は簡潔に日本語で。'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    enabled: false
+  speech_to_text:
+    enabled: true
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: true
+  text_to_speech:
+    enabled: true
+    language: ja-JP
+    voice: 23f41e86-c4a1-4cd9-a6fa-8a8a82905933
+  user_input_form: []
